@@ -2421,6 +2421,19 @@ table.tdem .n{font-family:'JetBrains Mono',monospace;white-space:nowrap}
 .agenda-nav{justify-content:flex-start}
 @media(max-width:900px){ .sheet:not(.on){visibility:hidden} }
 .kanban-card::before,.order::before{display:none!important}
+/* cabeçalho sempre fixo ao rolar: tabela, colunas do Quadro, dias da semana, título das listas */
+table.tdem th{top:0}
+.kanban-col-head{position:sticky;top:0;z-index:6;background:var(--card);border-radius:12px 12px 0 0}
+.calendar-grid{overflow:visible}
+.calendar-weekday{position:sticky;top:0;z-index:6;background:var(--card)}
+.day-detail-head{position:sticky;top:0;z-index:6;background:var(--card);border-radius:12px 12px 0 0}
+@media(max-width:900px){
+  .lista .box-h{position:sticky;top:0;z-index:6;background:var(--card);border-radius:20px 20px 0 0}
+  .kseg{position:sticky;top:8px;z-index:6;background:var(--card);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  .day-detail-head{border-radius:20px 20px 0 0}
+}
+/* overflow-x:hidden no html/body (do estilo antigo) quebrava o "preso no topo": clip corta igual sem quebrar */
+html,body{overflow-x:clip!important;overflow-y:visible!important}
 </style>
 <!-- base visual comum dos apps (cores, fonte, aviso ⚠): raiz do hub -->
 <link rel="stylesheet" href="https://monte-castelo-ind.github.io/mc-base.css?v=1">
